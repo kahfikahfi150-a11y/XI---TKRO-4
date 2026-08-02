@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XI TKRO 4 — SMK Negeri 2 Garut</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0a1128;
+    --navy-900:#101b3d;
+    --navy-800:#192657;
+    --steel:#5b6685;
+    --amber:#f5a623;
+    --amber-dark:#c97e0a;
+    --bg:#f4f5f8;
+    --surface:#ffffff;
+    --ink:#14192b;
+    --ink-muted:#5c6478;
+    --line:#e3e6ec;
+  }
+  *{box-sizing:border-box; scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+
+  .stripe{
+    height:10px;
+    background-image:repeating-linear-gradient(-45deg, var(--amber) 0 18px, var(--navy-950) 18px 36px);
+  }
+
+  nav{
+    background:var(--surface);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    padding:14px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:var(--ink-muted);
+    text-decoration:none;
+    font-family:'Oswald',sans-serif;
+    font-weight:500;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:9px 16px;
+    border-radius:4px;
+    transition:all .2s;
+  }
+  nav a:hover{color:var(--navy-900); background:#fbf1de;}
+  nav a i{color:var(--amber); margin-right:6px;}
+
+  header.hero{
+    background:
+      radial-gradient(circle at 85% 15%, rgba(245,166,35,0.14), transparent 45%),
+      linear-gradient(rgba(10,17,40,0.75), rgba(10,17,40,0.85)),
+      url('img/kelas-foto.jpg');
+    background-size:cover;
+    background-position:center center;
+    background-attachment:fixed;
+    color:#fff;
+    padding:76px 20px 56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Oswald',sans-serif;
+    font-size:0.8rem;
+    letter-spacing:0.22em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    border:1px solid rgba(245,166,35,0.4);
+    padding:6px 16px;
+    border-radius:999px;
+    background:rgba(10,17,40,0.28);
+  }
+  header.hero h1{
+    font-size:clamp(2.6rem, 7vw, 4.5rem);
+    font-weight:700;
+    line-height:1;
+    margin-bottom:14px;
+  }
+  header.hero .slogan{
+    color:#d7def2;
+    font-size:1.05rem;
+    font-weight:400;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .stat-row{
+    max-width:760px;
+    margin:44px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .stat-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:10px;
+    padding:18px 10px;
+    backdrop-filter:blur(8px);
+  }
+  .stat-card .num{
+    font-family:'Oswald',sans-serif;
+    font-size:1.6rem;
+    font-weight:700;
+    color:var(--amber);
+  }
+  .stat-card .lbl{
+    font-size:0.78rem;
+    color:#d3d9ea;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-top:4px;
+  }
+
+  .container{max-width:1050px; margin:0 auto; padding:0 20px;}
+  section{padding:56px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{margin-bottom:28px;}
+  .section-head .kicker{
+    font-family:'Oswald',sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    color:var(--amber-dark);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:6px;
+  }
+  .section-head h2{
+    font-size:1.9rem;
+    color:var(--navy-900);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-head h2 i{color:var(--amber);}
+  p{color:var(--ink-muted);}
+
+  .about-grid{display:grid; grid-template-columns:1.2fr .9fr; gap:26px; align-items:center;}
+  .about-photo{
+    width:100%;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 18px 30px -18px rgba(16,27,61,0.35);
+    position:relative;
+    background:#fff;
+  }
+  .about-photo img{display:block; width:100%; height:auto;}
+  .about-photo .cap{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:linear-gradient(transparent, rgba(10,17,40,0.9));
+    color:#fff;
+    font-size:0.8rem;
+    padding:24px 14px 10px;
+    text-align:center;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px;}
+  table{width:100%; border-collapse:collapse; background:var(--surface);}
+  th,td{padding:15px 18px; text-align:left; border-bottom:1px solid var(--line);}
+  th{
+    background:var(--navy-950);
+    color:#fff;
+    font-family:'Oswald',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+  }
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#fbf6ea;}
+  .badge-hari{
+    background:#fff4de;
+    color:var(--amber-dark);
+    padding:5px 12px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:0.82rem;
+    display:inline-block;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:0.03em;
+  }
+
+  .piket-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;}
+  .piket-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-top:3px solid var(--amber);
+    border-radius:10px;
+    padding:22px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .piket-card:hover{transform:translateY(-4px); box-shadow:0 14px 24px -12px rgba(16,27,61,0.25);}
+  .piket-card h3{
+    font-size:1.05rem;
+    color:var(--navy-900);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:12px;
+  }
+  .piket-card h3 i{color:var(--amber-dark); font-size:0.95rem;}
+  .piket-card ul{padding-left:18px; margin:0; color:var(--ink); font-weight:500; font-size:0.92rem;}
+  .piket-card li{margin-bottom:7px;}
+
+  .org-top{display:flex; justify-content:center; margin-bottom:18px;}
+  .org-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(180px,240px));
+    gap:16px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .members-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px;}
+  .card{
+    background:var(--surface);
+    padding:24px 18px;
+    border-radius:10px;
+    text-align:center;
+    border:1px solid var(--line);
+    transition:all .2s;
+  }
+  .card:hover{border-color:var(--amber); box-shadow:0 12px 20px -10px rgba(245,166,35,0.3);}
+  .card.lead{
+    background:var(--navy-950);
+    border:none;
+    max-width:280px;
+  }
+  .card.lead h3, .card.lead p{color:#fff;}
+  .card.lead p{color:var(--amber);}
+  .card .icon-avatar{
+    font-size:1.7rem;
+    color:var(--navy-900);
+    margin-bottom:12px;
+    background:#fff4de;
+    width:56px;
+    height:56px;
+    line-height:56px;
+    border-radius:50%;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .card.lead .icon-avatar{background:rgba(245,166,35,0.16); color:var(--amber);}
+  .card h3{
+    font-size:1rem;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .card p{
+    margin:0;
+    color:var(--ink-muted);
+    font-weight:600;
+    font-size:0.82rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+
+  footer{background:var(--navy-950); color:#aab3cc;}
+  .footer-grid{
+    max-width:1050px;
+    margin:0 auto;
+    padding:48px 20px 24px;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:32px;
+  }
+  .footer-grid h4{
+    font-family:'Oswald',sans-serif;
+    color:#fff;
+    font-size:0.95rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .footer-grid p{color:#aab3cc; font-size:0.9rem; margin:0 0 6px;}
+  .footer-grid ul{list-style:none; padding:0; margin:0;}
+  .footer-grid li{margin-bottom:9px;}
+  .footer-grid a{color:#aab3cc; text-decoration:none; font-size:0.9rem;}
+  .footer-grid a:hover{color:var(--amber);}
+  .footer-bottom{
+    text-align:center;
+    padding:18px 20px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    font-size:0.85rem;
+    color:#7783a3;
+  }
+  .footer-bottom strong{color:var(--amber);}
+
+  @media (max-width:768px){
+    header.hero{padding:56px 16px 40px; background-attachment:scroll;}
+    .about-grid{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr;}
+    section{padding:40px 0;}
+    .footer-grid{grid-template-columns:1fr; text-align:center;}
+    .org-row{grid-template-columns:1fr; max-width:280px; margin-left:auto; margin-right:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#tentang"><i class="fa-solid fa-house"></i>Tentang</a>
+  <a href="#jadwal"><i class="fa-solid fa-calendar-days"></i>Jadwal</a>
+  <a href="#piket"><i class="fa-solid fa-broom"></i>Piket</a>
+  <a href="#anggota"><i class="fa-solid fa-users"></i>Struktur</a>
+</nav>
+
+<header class="hero">
+  <span class="eyebrow">SMK Negeri 2 Garut · Teknik Kendaraan Ringan Otomotif</span>
+  <h1>XI TKRO 4</h1>
+  <p class="slogan">"Solid, Terampil, Profesional."</p>
+  <div class="stat-row">
+    <div class="stat-card"><div class="num">36</div><div class="lbl">Anggota Kelas</div></div>
+    <div class="stat-card"><div class="num">5</div><div class="lbl">Hari Piket Aktif</div></div>
+    <div class="stat-card"><div class="num">8</div><div class="lbl">Pengurus Inti</div></div>
+  </div>
+</header>
+
+<div class="stripe"></div>
+
+<div class="container">
+
+  <section id="tentang">
+    <div class="section-head">
+      <span class="kicker">Profil</span>
+      <h2><i class="fa-solid fa-circle-info"></i>Tentang Kelas</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Selamat datang di website resmi <strong>Kelas XI TKRO 4</strong>, SMK Negeri 2 Garut. Website ini jadi pusat informasi kelas — mulai dari jadwal pelajaran, jadwal piket kebersihan, sampai struktur organisasi — supaya semua anggota kelas gampang akses info yang penting intinya ez di akses .</p>
+        <p>Ini dibuat biar kelas keliatan rapi, modern, dan enak dibuka dari HP.</p>
+      </div>
+      <div class="about-photo">
+        <img src="img/kelas-foto.jpg" alt="Foto bersama Kelas XI TKRO 4 SMK Negeri 2 Garut">
+        <div class="cap">Kelas XI TKRO 4 — SMKN 2 Garut</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jadwal">
+    <div class="section-head">
+      <span class="kicker">Akademik</span>
+      <h2><i class="fa-solid fa-book"></i>Jadwal Pelajaran</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%;">Hari</th>
+            <th>Mata Pelajaran</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge-hari">Senin</span></td><td>PPKN, Bahasa Sunda, TKR</td></tr>
+          <tr><td><span class="badge-hari">Selasa</span></td><td>Bahasa Inggris, TKR, PJOK</td></tr>
+          <tr><td><span class="badge-hari">Rabu</span></td><td>Bahasa Jerman, PAI, TKR</td></tr>
+          <tr><td><span class="badge-hari">Kamis</span></td><td>TKR / MPP, PKK / BK, Sejarah, Koding</td></tr>
+          <tr><td><span class="badge-hari">Jumat</span></td><td>Matematika (MTK), Bahasa Indonesia</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="piket">
+    <div class="section-head">
+      <span class="kicker">Kebersihan</span>
+      <h2><i class="fa-solid fa-broom"></i>Jadwal Piket</h2>
+    </div>
+    <div class="piket-grid">
+      <div class="piket-card">
+        <h3>Senin <i class="fa-solid fa-sun"></i></h3>
+        <ul><li>Akbar</li><li>Alfin</li><li>Yudhistira</li><li>Vino</li><li>Marcello</li><li>Habib</li><li>Rafa</li></ul>
+      </div>
+      <div class="piket-card">
+        <h3>Selasa <i class="fa-solid fa-cloud-sun"></i></h3>
+        <ul><li>Sidik</li><li>Rusdian</li><li>Asep</li><li>Azai</li><li>Moch. Ergy</li><li>Hasbi</li><li>Jamjam</li></ul>
+      </div>
+      <div class="piket-card">
+        <h3>Rabu <i class="fa-solid fa-cloud"></i></h3>
+        <ul><li>Bintang</li><li>Dimas</li><li>Rival</li><li>Rizky K.</li><li>Hizran</li><li>Muchti</li><li>M. Nazril</li></ul>
+      </div>
+      <div class="piket-card">
+        <h3>Kamis <i class="fa-solid fa-bolt"></i></h3>
+        <ul><li>Rama</li><li>Rifki</li><li>Elsa</li><li>Fajar</li><li>Khairul</li><li>M. Ikmal</li><li>Moh. Irsad</li><li>M. Reyran</li></ul>
+      </div>
+      <div class="piket-card">
+        <h3>Jumat <i class="fa-solid fa-star"></i></h3>
+        <ul><li>Febian</li><li>Fariz</li><li>Rezza</li><li>Rafa</li><li>Firya</li><li>Kahfi</li><li>M. Rizki M.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="anggota">
+    <div class="section-head">
+      <span class="kicker">Organisasi</span>
+      <h2><i class="fa-solid fa-sitemap"></i>Struktur Kelas</h2>
+    </div>
+
+    <div class="org-top">
+      <div class="card lead">
+        <div class="icon-avatar"><i class="fa-solid fa-user-tie"></i></div>
+        <h3>Bu Ridlah</h3>
+        <p>Wali Kelas</p>
+      </div>
+    </div>
+
+    <div class="org-row">
+      <div class="card">
+        <div class="icon-avatar"><i class="fa-solid fa-user-gear"></i></div>
+        <h3>Rezza</h3>
+        <p>Ketua Kelas</p>
+      </div>
+      <div class="card">
+        <div class="icon-avatar"><i class="fa-solid fa-user-shield"></i></div>
+        <h3>Nazril</h3>
+        <p>Wakil Ketua Kelas</p>
+      </div>
+    </div>
+
+    <div class="members-grid">
+      <div class="card"><div class="icon-avatar"><i class="fa-solid fa-pen-to-square"></i></div><h3>Alvin</h3><p>Sekretaris</p></div>
+      <div class="card"><div class="icon-avatar"><i class="fa-solid fa-wallet"></i></div><h3>Rifki</h3><p>Bendahara</p></div>
+      <div class="card"><div class="icon-avatar"><i class="fa-solid fa-coins"></i></div><h3>Hizran</h3><p>Wakil Bendahara</p></div>
+      <div class="card"><div class="icon-avatar"><i class="fa-solid fa-leaf"></i></div><h3>Vino</h3><p>Seksi Kebersihan</p></div>
+      <div class="card"><div class="icon-avatar"><i class="fa-solid fa-lock"></i></div><h3>Jamjam</h3><p>Seksi Keamanan</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="stripe"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>XI TKRO 4</h4>
+      <p>SMK Negeri 2 Garut — Kompetensi Keahlian Teknik Kendaraan Ringan Otomotif. Website ini dibuat sebagai pusat informasi jadwal, piket, dan struktur organisasi.</p>
+    </div>
+    <div>
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#jadwal">Jadwal Pelajaran</a></li>
+        <li><a href="#piket">Jadwal Piket</a></li>
+        <li><a href="#anggota">Struktur Kelas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak Sekolah</h4>
+      <p>Jl. Suherman No. 90, Tarogong Kaler, Garut, Jawa Barat 44151</p>
+      <p><i class="fa-solid fa-phone"></i> (0262) 233141</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Website Kelas <strong>XI TKRO 4</strong> — SMKN 2 Garut. Dibuat dengan 💻 dan ☕</p>
+  </div>
+</footer>
+
+</body>
+</html>
